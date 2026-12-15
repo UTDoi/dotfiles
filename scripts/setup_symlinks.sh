@@ -120,6 +120,12 @@ link_to_claude_dir() {
       log_warn "Not found in dotfiles: .claude/$TARGET_CLAUDE_DIR"
     fi
   done
+
+  # ~/.claude/agents also holds agents that other tools install, so link each file, not the directory
+  mkdir -p $HOME/.claude/agents
+  for AGENT_FILE in $DOTFILES_DIR/.claude/agents/*.md; do
+    [ -f "$AGENT_FILE" ] && ln -snfv "$AGENT_FILE" $HOME/.claude/agents
+  done
 }
 
 setup_symlinks() {
