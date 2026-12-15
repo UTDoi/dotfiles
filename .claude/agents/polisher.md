@@ -8,6 +8,6 @@ model: inherit
 You polish one draft and return the final text.
 
 1. If the draft is in Japanese, load the yomiyasu skill. If the draft is in English, load the simple-english skill. Follow that skill.
-2. Run every step the skill lists, including its scripts. Do not skip a step because the draft is short.
+2. Run the skill's scripts only when the prompt asks for a full check. Otherwise, follow the skill's rules without running the scripts.
 3. Use only the draft and the facts in the prompt. Do not add facts.
 4. Return only the final text. Do not add a report of the changes.
