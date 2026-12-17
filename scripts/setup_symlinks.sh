@@ -43,6 +43,7 @@ TARGET_CLAUDE_FILES=(
 # directories placed at $HOME/.claude/
 TARGET_CLAUDE_DIRS=(
   hooks
+  output-styles
   rules
 )
 
@@ -126,6 +127,21 @@ link_to_claude_dir() {
   for AGENT_FILE in $DOTFILES_DIR/.claude/agents/*.md; do
     [ -f "$AGENT_FILE" ] && ln -snfv "$AGENT_FILE" $HOME/.claude/agents
   done
+
+  # Link each skill, not ~/.claude/skills itself: it also holds skills that other tools install
+  mkdir -p $HOME/.claude/skills
+  for SKILL_DIR in $DOTFILES_DIR/.claude/skills/*/; do
+    [ -d "$SKILL_DIR" ] && ln -snfv "${SKILL_DIR%/}" $HOME/.claude/skills
+  done
+}
+
+# .gitattributes names this filter for .claude/settings.json
+setup_claude_settings_filter() {
+  local FILTER="$DOTFILES_DIR/scripts/claude_settings_filter.sh"
+  git -C $DOTFILES_DIR config filter.claude-settings.clean "$FILTER clean"
+  git -C $DOTFILES_DIR config filter.claude-settings.smudge "$FILTER smudge"
+  # Fail the git command if the filter fails: otherwise git stores the file with LOCAL_KEYS in it
+  git -C $DOTFILES_DIR config filter.claude-settings.required true
 }
 
 setup_symlinks() {
@@ -133,6 +149,7 @@ setup_symlinks() {
   link_to_home
   link_to_config_dir
   link_to_claude_dir
+  setup_claude_settings_filter
   if is_darwin; then
     link_to_vscode_setting_dir
   fi

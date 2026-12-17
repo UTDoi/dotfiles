@@ -1,6 +1,43 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "skillListingBudgetFraction": 0.05,
+  "editorMode": "vim",
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "osascript -e 'display notification \"Claude Code is requesting permission\" with title \"Claude Code\" subtitle \"Waiting for confirmation\" sound name \"Glass\"'",
+            "type": "command"
+          }
+        ],
+        "matcher": ""
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/git-guard.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "osascript -e 'display notification \"Task completed\" with title \"Claude Code\" subtitle \"Processing completed\" sound name \"Hero\"'",
+            "type": "command"
+          }
+        ],
+        "matcher": ""
+      }
+    ]
+  },
+  "model": "opus[1m]",
+  "outputStyle": "Japanese",
   "permissions": {
     "allow": [
       "Bash(npm:*)",
@@ -221,6 +258,22 @@
       "Edit(~/.config/**)",
       "WebFetch(domain:*)"
     ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(git restore:*)",
+      "Bash(git clean:*)",
+      "Bash(git stash drop:*)",
+      "Bash(git stash clear:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(kubectl:*)",
+      "Bash(terraform:*)",
+      "Bash(git config:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)"
+    ],
     "deny": [
       "Bash(rm:*)",
       "Bash(sudo:*)",
@@ -281,65 +334,15 @@
       "Edit(~/.config/gh/**)",
       "Read(~/.npmrc)",
       "Read(**/.git-credentials)"
-    ],
-    "ask": [
-      "Bash(git commit:*)",
-      "Bash(git push:*)",
-      "Bash(git reset:*)",
-      "Bash(git rebase:*)",
-      "Bash(git restore:*)",
-      "Bash(git clean:*)",
-      "Bash(git stash drop:*)",
-      "Bash(git stash clear:*)",
-      "Bash(gh pr merge:*)",
-      "Bash(kubectl:*)",
-      "Bash(terraform:*)",
-      "Bash(git config:*)",
-      "Bash(docker:*)",
-      "Bash(docker-compose:*)"
     ]
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/git-guard.sh"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"Claude Code is requesting permission\" with title \"Claude Code\" subtitle \"Waiting for confirmation\" sound name \"Glass\"'"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"Task completed\" with title \"Claude Code\" subtitle \"Processing completed\" sound name \"Hero\"'"
-          }
-        ]
-      }
-    ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.js"
-  },
+  "preferredNotifChannel": "terminal_bell",
   "showThinkingSummaries": true,
-  "theme": "dark-daltonized",
-  "editorMode": "vim",
-  "preferredNotifChannel": "terminal_bell"
+  "skillListingBudgetFraction": 0.05,
+  "skipWorkflowUsageWarning": true,
+  "statusLine": {
+    "command": "~/.claude/statusline.js",
+    "type": "command"
+  },
+  "theme": "dark-daltonized"
 }

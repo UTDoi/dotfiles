@@ -61,7 +61,7 @@ fi
 }
 
 : 'paths' && {
-  export PATH=$PATH:$DOTPATH/bin:opt/homebrew/opt
+  export PATH=$PATH:$DOTPATH/bin:/opt/homebrew/opt
   export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 }
 
