@@ -1,6 +1,6 @@
 ---
 name: polisher
-description: Polishes one draft of Japanese or English text written for other people, such as a PR body, a commit message, a design doc or a Slack post. Give it the draft and the facts it rests on. It returns only the final text. Do not use it for chat replies.
+description: Polishes one draft of Japanese or English text written for other people. Start it only from the /polish command. Give it the draft and the facts it rests on. It returns only the final text.
 tools: Read, Write, Bash, Skill, Glob, Grep
 model: inherit
 ---
